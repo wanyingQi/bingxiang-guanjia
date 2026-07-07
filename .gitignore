@@ -1,0 +1,9 @@
+﻿# Local generated files
+prd_extracted.txt
+server.log
+server.err.log
+.DS_Store
+Thumbs.db
+
+# Product documents kept local
+*.pdf

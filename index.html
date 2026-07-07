@@ -1,0 +1,211 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="冰箱管家是一款 AI 饮食决策助手，根据已有食材快速推荐今天适合制作的菜谱。"
+    />
+    <title>冰箱管家 | AI 饮食决策助手</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="冰箱管家首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img">
+            <rect x="14" y="6" width="20" height="36" rx="5" fill="none" stroke="currentColor" stroke-width="3" />
+            <path d="M14 18h20" fill="none" stroke="currentColor" stroke-width="3" />
+            <path d="M20 24v7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+            <path d="M29 29c5-1 8-5 8-10-5 0-9 3-10 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="21" cy="36" r="1.8" fill="currentColor" />
+            <circle cx="27" cy="36" r="1.8" fill="currentColor" />
+          </svg>
+        </span>
+        <span>
+          <strong>冰箱管家</strong>
+          <small>AI 饮食决策助手</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="主导航">
+        <a href="#home">首页</a>
+        <a href="#favorites">收藏</a>
+        <a href="#about">关于</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="home" class="hero section-band">
+        <div class="hero-copy">
+          <p class="eyebrow">AI 家庭饮食决策系统</p>
+          <h1>告诉我冰箱里有什么，我来推荐今天吃什么。</h1>
+          <p>
+            使用 AI 根据现有食材、饮食偏好和做饭场景，快速推荐适合今天制作的菜谱。
+          </p>
+          <div class="hero-metrics" aria-label="MVP 成功指标">
+            <span><strong>快速录入</strong> 文字、语音、拍照都可以</span>
+            <span><strong>智能推荐</strong> 按食材和偏好搭配菜谱</span>
+            <span><strong>减少浪费</strong> 优先用掉冰箱现有食材</span>
+          </div>
+        </div>
+
+        <form class="generator" id="recipe-form">
+          <label for="ingredients">已有食材</label>
+          <div class="input-shell">
+            <textarea
+              id="ingredients"
+              name="ingredients"
+              rows="5"
+              maxlength="260"
+              placeholder="例如：鸡蛋、西红柿、菠菜、牛奶"
+              autofocus
+            ></textarea>
+            <button class="icon-button" type="button" id="voice-fill" aria-label="模拟语音输入" title="模拟语音输入">
+              <span aria-hidden="true">mic</span>
+            </button>
+          </div>
+                    <p class="field-note" id="parse-preview">支持中文、英文、逗号、空格和换行，最多 20 种食材。</p>
+
+          <div class="photo-entry">
+            <div>
+              <strong>拍照识别</strong>
+              <p>上传冰箱照片，AI 会先识别可能的食材；你可以在上方输入框中确认和修改。</p>
+            </div>
+            <label class="photo-button" for="photo-input">选择照片</label>
+            <input id="photo-input" type="file" accept="image/*" />
+          </div>
+          <div class="photo-preview" id="photo-preview" hidden>
+            <img id="photo-preview-image" alt="已上传的冰箱照片" />
+            <div>
+              <strong>识别结果待确认</strong>
+              <p id="photo-result">已根据照片识别出一些常见食材。</p>
+            </div>
+          </div>
+
+          <fieldset>
+            <legend>饮食偏好</legend>
+            <div class="tag-grid" id="preference-tags">
+              <button type="button" data-pref="Quick Meal">快手菜</button>
+              <button type="button" data-pref="Healthy">健康轻食</button>
+              <button type="button" data-pref="High Protein">高蛋白</button>
+              <button type="button" data-pref="Family">家庭餐</button>
+              <button type="button" data-pref="Vegetarian">素食</button>
+              <button type="button" data-pref="Low Budget">低预算</button>
+            </div>
+          </fieldset>
+
+          <button class="primary-action" id="generate-button" type="submit">
+            生成菜谱推荐
+          </button>
+          <p class="form-error" id="form-error" role="alert"></p>
+        </form>
+      </section>
+
+      <section class="section-band results-section" id="recommendation" hidden>
+        <div class="section-heading">
+          <p class="eyebrow">AI 推荐结果</p>
+          <h2>今天可以这样吃</h2>
+          <div class="section-actions">
+            <button type="button" class="ghost-button" id="back-home">返回首页</button>
+            <button type="button" class="ghost-button" id="regenerate">重新生成</button>
+          </div>
+        </div>
+        <div class="recipe-grid" id="recipe-results"></div>
+      </section>
+
+      <section class="section-band detail-section" id="recipe-detail" hidden>
+        <div class="detail-layout">
+          <div class="detail-media">
+            <img id="detail-image" alt="" />
+          </div>
+          <article class="detail-content">
+            <button type="button" class="text-button" id="close-detail">返回推荐</button>
+            <div class="detail-title-row">
+              <div>
+                <p class="eyebrow">菜谱详情</p>
+                <h2 id="detail-title"></h2>
+              </div>
+              <button type="button" class="save-button" id="save-recipe">收藏</button>
+            </div>
+            <div class="quick-facts" id="detail-facts"></div>
+            <div class="detail-columns">
+              <section>
+                <h3>所需食材</h3>
+                <ul id="detail-ingredients"></ul>
+              </section>
+              <section>
+                <h3>营养信息</h3>
+                <dl class="nutrition" id="detail-nutrition"></dl>
+              </section>
+            </div>
+            <section>
+              <h3>制作步骤</h3>
+              <ol class="steps" id="detail-steps"></ol>
+            </section>
+            <aside class="tip" id="detail-tip"></aside>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-band favorites-section" id="favorites">
+        <div class="section-heading">
+          <p class="eyebrow">收藏</p>
+          <h2>收藏菜谱</h2>
+          <input id="favorite-search" type="search" placeholder="搜索收藏" aria-label="搜索收藏菜谱" />
+        </div>
+        <div class="recipe-grid" id="favorite-list"></div>
+      </section>
+
+      <section class="section-band insight-section" id="insights">
+        <div class="section-heading">
+          <p class="eyebrow">我们的理念</p>
+          <h2>让每一次打开冰箱，都更容易开始一顿饭。</h2>
+        </div>
+        <div class="insight-grid">
+          <article>
+            <span>少纠结</span>
+            <h3>不知道吃什么时，先看看家里有什么。</h3>
+            <p>不用翻很多菜谱，也不用先想好菜名。把现有食材告诉冰箱管家，它会帮你找到适合今天的做法。</p>
+          </article>
+          <article>
+            <span>会搭配</span>
+            <h3>不只是列菜名，也告诉你为什么适合。</h3>
+            <p>每道推荐都会说明用到了哪些食材、还缺什么、需要多久，让你一眼判断今天能不能做。</p>
+          </article>
+          <article>
+            <span>少浪费</span>
+            <h3>把冰箱里的食材，变成真正上桌的饭菜。</h3>
+            <p>优先利用已经有的鸡蛋、蔬菜、牛奶和剩余食材，减少临时点外卖，也减少食材被忘在冰箱里。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-band about-section" id="about">
+        <div>
+          <p class="eyebrow">关于冰箱管家</p>
+          <h2>冰箱管家是一个基于 AI 的智能菜谱推荐平台。</h2>
+        </div>
+        <div class="about-copy">
+          <p>
+            它不是新的菜谱数据库，而是一个从“我现在有什么”出发的做饭决策工具。
+            产品通过自然语言输入、偏好标签、结构化推荐和收藏能力，帮助用户减少食材浪费并更快开始做饭。
+          </p>
+          <dl>
+            <div><dt>版本</dt><dd>V1.0 MVP</dd></div>
+            <div><dt>负责人</dt><dd>Wanying Qi</dd></div>
+            <div><dt>技术栈</dt><dd>HTML, CSS, JavaScript，可接入 OpenAI API</dd></div>
+          </dl>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>冰箱管家 V1.0</span>
+      <span>用现有食材，更快决定今天吃什么。</span>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
