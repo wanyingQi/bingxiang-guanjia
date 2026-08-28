@@ -411,6 +411,23 @@ const recipes = [
     tip: "虾仁变色后就不要久炒，口感会更嫩。"
   },
   {
+    id: "shrimp-egg",
+    name: "虾仁炒蛋",
+    time: "12 min",
+    difficulty: "简单",
+    score: 98,
+    required: ["虾仁", "鸡蛋"],
+    optional: ["葱花", "黑胡椒"],
+    tags: ["Quick Meal", "High Protein", "Family"],
+    color: "#e08a42",
+    accent: "#ffe8d6",
+    reasons: ["虾仁和鸡蛋都已具备，可以直接成菜", "高蛋白、制作快，适合工作日晚餐", "比单独煎蛋更符合当前输入"],
+    ingredients: ["虾仁 120 g", "鸡蛋 2 个", "盐 适量", "食用油 1 勺", "葱花或黑胡椒 少量"],
+    steps: ["虾仁洗净擦干，用少量盐抓匀。", "鸡蛋打散备用。", "热锅少油，先把虾仁炒至变色。", "倒入蛋液，凝固前轻轻推炒。", "按口味补盐，撒葱花后出锅。"],
+    nutrition: { 热量: "310 kcal", 蛋白质: "32 g", 脂肪: "18 g", 碳水: "3 g" },
+    tip: "虾仁先炒到刚变色即可，倒蛋液后不要炒太久，口感更嫩。"
+  },
+  {
     id: "yogurt-apple-bowl",
     name: "苹果酸奶碗",
     time: "6 min",
