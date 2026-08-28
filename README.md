@@ -11,6 +11,7 @@
 - 查看菜谱详情、制作步骤、营养信息和烹饪提示
 - 收藏菜谱，使用浏览器 本地存储 本地保存
 - 收藏、关于和产品策略展示
+- 可接入 CloudBase 云函数调用大模型生成菜谱，本地规则作为兜底
 
 ## 运行方式
 
@@ -21,6 +22,30 @@ index.html
 ```
 
 也可以部署到 GitHub Pages、Vercel、Netlify 或任何静态网站服务。
+
+## 大模型配置
+
+项目已内置 CloudBase HTTP 云函数：
+
+```text
+cloudfunctions/generateRecipes
+```
+
+前端会请求：
+
+```text
+/api/generate-recipes
+```
+
+需要在 CloudBase 云函数环境变量中配置：
+
+```text
+AI_API_KEY=你的模型 API Key
+AI_BASE_URL=https://api.openai.com/v1
+AI_MODEL=gpt-4o-mini
+```
+
+`AI_BASE_URL` 和 `AI_MODEL` 可以换成任何兼容 OpenAI Chat Completions 格式的模型服务。不要把 API Key 写进 `index.html` 或 `app.js`，否则开源到 GitHub 会泄露密钥。
 
 ## 项目结构
 

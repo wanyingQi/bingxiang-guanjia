@@ -546,6 +546,7 @@ const errorEl = document.querySelector("#form-error");
 const generateButton = document.querySelector("#generate-button");
 const resultsSection = document.querySelector("#recommendation");
 const resultsEl = document.querySelector("#recipe-results");
+const resultsEyebrow = document.querySelector("#recommendation .eyebrow");
 const detailSection = document.querySelector("#recipe-detail");
 const favoriteList = document.querySelector("#favorite-list");
 const favoriteSearch = document.querySelector("#favorite-search");
@@ -555,6 +556,7 @@ const photoPreviewImage = document.querySelector("#photo-preview-image");
 const photoResult = document.querySelector("#photo-result");
 const voiceButton = document.querySelector("#voice-fill");
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+const AI_RECIPE_ENDPOINT = "/api/generate-recipes";
 let recognition = null;
 let isListening = false;
 
@@ -573,6 +575,54 @@ function identifyIngredients(value) {
     .map(([name]) => name);
 
   return [...new Set(found)];
+}
+
+async function generateAiRecipes(input, pantry) {
+  const response = await fetch(AI_RECIPE_ENDPOINT, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      input,
+      ingredients: pantry,
+      preferences: [...state.selectedPrefs]
+    })
+  });
+
+  if (!response.ok) {
+    throw new Error("AI recipe service is unavailable");
+  }
+
+  const data = await response.json();
+  if (!Array.isArray(data.recipes) || !data.recipes.length) {
+    throw new Error("AI recipe service returned no recipes");
+  }
+
+  return data.recipes.map((recipe, index) => ({
+    id: recipe.id || `ai-${Date.now()}-${index}`,
+    name: recipe.name || "AI 灵感菜谱",
+    time: recipe.time || "20 min",
+    difficulty: recipe.difficulty || "简单",
+    score: Number(recipe.score) || 88,
+    required: Array.isArray(recipe.required) ? recipe.required : pantry,
+    optional: Array.isArray(recipe.optional) ? recipe.optional : [],
+    tags: Array.isArray(recipe.tags) ? recipe.tags : [],
+    color: recipe.color || "#1f7a4c",
+    accent: recipe.accent || "#dff3e7",
+    reasons: Array.isArray(recipe.reasons) ? recipe.reasons : ["根据你输入的食材生成", "已区分已有食材和需购买食材"],
+    ingredients: Array.isArray(recipe.ingredients) ? recipe.ingredients : pantry,
+    steps: Array.isArray(recipe.steps) ? recipe.steps : ["处理食材。", "按口味调味。", "烹饪完成后装盘。"],
+    nutrition: recipe.nutrition && typeof recipe.nutrition === "object" ? recipe.nutrition : { 说明: "营养信息为估算值" },
+    tip: recipe.tip || "AI 生成内容仅供参考，可按口味调整。",
+    match: Array.isArray(recipe.match) ? recipe.match : pantry,
+    missing: Array.isArray(recipe.missing) ? recipe.missing : [],
+    missingRequired: Array.isArray(recipe.missingRequired) ? recipe.missingRequired : [],
+    computedScore: Number(recipe.computedScore) || Number(recipe.score) || 88,
+    matchPercent: Number(recipe.matchPercent) || 90,
+    isComplete: recipe.isComplete !== false,
+    source: "ai"
+  }));
 }
 
 function appendVoiceText(text) {
@@ -774,7 +824,7 @@ function showDetail(id) {
   detailSection.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-function handleGenerate() {
+async function handleGenerate() {
   const typedItems = parseIngredients(ingredientsInput.value);
   const pantry = identifyIngredients(ingredientsInput.value);
   errorEl.textContent = "";
@@ -789,23 +839,28 @@ function handleGenerate() {
     return;
   }
 
-  if (!pantry.length) {
-    errorEl.textContent = "暂时没有识别到支持的食材。可以试试：西瓜、牛奶、鸡蛋、土豆、米饭、豆腐、牛肉。";
-    return;
-  }
-
   generateButton.disabled = true;
   generateButton.textContent = "生成中...";
 
-  window.setTimeout(() => {
-    state.currentResults = generateRecipes(pantry);
+  window.setTimeout(async () => {
+    let source = "本地推荐结果";
+    const inputIngredients = pantry.length ? pantry : typedItems;
+    try {
+      state.currentResults = await generateAiRecipes(ingredientsInput.value, inputIngredients);
+      source = "AI 生成结果";
+    } catch {
+      state.currentResults = generateRecipes(pantry);
+      source = "本地推荐结果";
+    }
+
     state.history.unshift({
-      ingredients: pantry,
+      ingredients: inputIngredients,
       preferences: [...state.selectedPrefs],
       createdAt: new Date().toISOString(),
       resultIds: state.currentResults.map((recipe) => recipe.id)
     });
     persist();
+    resultsEyebrow.textContent = source;
     renderResults();
     resultsSection.hidden = false;
     detailSection.hidden = true;

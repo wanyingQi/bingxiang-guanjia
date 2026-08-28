@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.cloudbase.net/cli/cloudbaserc.schema.json",
+  "envId": "wanying-qi-d8gw0sn2i7dbb159b",
+  "functionRoot": "cloudfunctions",
+  "functions": [
+    {
+      "name": "generateRecipes",
+      "timeout": 30,
+      "runtime": "Nodejs20.19",
+      "handler": "index.main",
+      "description": "Generate structured recipe recommendations from fridge ingredients."
+    }
+  ]
+}
