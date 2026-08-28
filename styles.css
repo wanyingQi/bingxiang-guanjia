@@ -225,7 +225,7 @@ textarea {
   width: 100%;
   min-height: 146px;
   resize: vertical;
-  padding: 16px 54px 16px 16px;
+  padding: 16px 108px 16px 16px;
   color: var(--ink);
   background: #fbfbf8;
   border: 1px solid var(--line);
@@ -239,18 +239,24 @@ input:focus {
   box-shadow: 0 0 0 4px rgba(31, 122, 76, 0.14);
 }
 
-.icon-button {
+.voice-button {
   position: absolute;
   top: 10px;
   right: 10px;
-  width: 38px;
+  min-width: 84px;
   height: 38px;
+  padding: 0 12px;
   border: 0;
   border-radius: 8px;
   color: var(--green-dark);
   background: var(--mint);
   font-size: 12px;
   font-weight: 800;
+}
+
+.voice-button.is-listening {
+  color: #fff;
+  background: var(--tomato);
 }
 
 .field-note,

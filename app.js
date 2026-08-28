@@ -536,6 +536,10 @@ const photoInput = document.querySelector("#photo-input");
 const photoPreview = document.querySelector("#photo-preview");
 const photoPreviewImage = document.querySelector("#photo-preview-image");
 const photoResult = document.querySelector("#photo-result");
+const voiceButton = document.querySelector("#voice-fill");
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recognition = null;
+let isListening = false;
 
 function parseIngredients(value) {
   return [...new Set(value.split(/[\s,，、。；;！!\n]+/).map((item) => item.trim()).filter(Boolean))];
@@ -552,6 +556,14 @@ function identifyIngredients(value) {
     .map(([name]) => name);
 
   return [...new Set(found)];
+}
+
+function appendVoiceText(text) {
+  const cleanText = text.trim();
+  if (!cleanText) return;
+  const separator = ingredientsInput.value.trim() ? "，" : "";
+  ingredientsInput.value = `${ingredientsInput.value.trim()}${separator}${cleanText}`;
+  ingredientsInput.dispatchEvent(new Event("input"));
 }
 
 function getRecipeMatch(recipe, pantry) {
@@ -805,9 +817,56 @@ document.querySelector("#preference-tags").addEventListener("click", (event) => 
   button.classList.toggle("is-active");
 });
 
-document.querySelector("#voice-fill").addEventListener("click", () => {
-  ingredientsInput.value = "我还有鸡蛋、牛奶、西红柿和一点菠菜";
-  ingredientsInput.dispatchEvent(new Event("input"));
+voiceButton.addEventListener("click", () => {
+  errorEl.textContent = "";
+
+  if (!SpeechRecognition) {
+    errorEl.textContent = "当前浏览器暂不支持语音输入，请使用 Chrome 或 Edge，或直接输入食材。";
+    ingredientsInput.focus();
+    return;
+  }
+
+  if (!recognition) {
+    recognition = new SpeechRecognition();
+    recognition.lang = "zh-CN";
+    recognition.interimResults = false;
+    recognition.continuous = false;
+
+    recognition.addEventListener("result", (event) => {
+      const transcript = Array.from(event.results)
+        .map((result) => result[0]?.transcript || "")
+        .join("");
+      appendVoiceText(transcript);
+      parsePreview.textContent = `已听到：${transcript}。你可以继续修改后生成推荐。`;
+    });
+
+    recognition.addEventListener("error", () => {
+      errorEl.textContent = "没有听清楚，请再试一次，或直接输入食材。";
+    });
+
+    recognition.addEventListener("end", () => {
+      isListening = false;
+      voiceButton.classList.remove("is-listening");
+      voiceButton.textContent = "语音输入";
+    });
+  }
+
+  if (isListening) {
+    recognition.stop();
+    return;
+  }
+
+  voiceButton.classList.add("is-listening");
+  voiceButton.textContent = "正在听...";
+  isListening = true;
+  try {
+    recognition.start();
+  } catch {
+    isListening = false;
+    voiceButton.classList.remove("is-listening");
+    voiceButton.textContent = "语音输入";
+    errorEl.textContent = "语音输入启动失败，请稍后再试，或直接输入食材。";
+  }
   ingredientsInput.focus();
 });
 
