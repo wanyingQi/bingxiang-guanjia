@@ -3,7 +3,13 @@ const ingredientAliases = {
   西红柿: ["西红柿", "番茄"],
   菠菜: ["菠菜"],
   牛奶: ["牛奶", "奶"],
+  西瓜: ["西瓜"],
   香蕉: ["香蕉"],
+  草莓: ["草莓"],
+  蓝莓: ["蓝莓"],
+  梨: ["梨", "雪梨"],
+  桃子: ["桃子", "水蜜桃"],
+  蜂蜜: ["蜂蜜"],
   燕麦: ["燕麦", "麦片"],
   鸡胸肉: ["鸡胸肉", "鸡肉"],
   西兰花: ["西兰花", "青花菜"],
@@ -165,6 +171,91 @@ const recipes = [
     steps: ["鸡蛋打散。", "加入牛奶和温水搅匀。", "过筛倒入碗中。", "盖保鲜膜并扎孔。", "水开后中小火蒸 12 分钟。"],
     nutrition: { 热量: "240 kcal", 蛋白质: "17 g", 脂肪: "14 g", 碳水: "12 g" },
     tip: "蛋液过筛可以减少气泡，蒸出来更细腻。"
+  },
+  {
+    id: "watermelon-milk-smoothie",
+    name: "西瓜牛奶冰沙",
+    time: "6 min",
+    difficulty: "简单",
+    score: 90,
+    required: ["西瓜", "牛奶"],
+    optional: ["蜂蜜"],
+    tags: ["Quick Meal", "Vegetarian", "Low Budget"],
+    color: "#e45464",
+    accent: "#ffe1e6",
+    reasons: ["西瓜和牛奶可以做成清爽饮品", "适合夏天早餐、下午茶或饭后甜品", "制作快，不需要开火"],
+    ingredients: ["西瓜 300 g", "牛奶 150 ml", "冰块 少量", "蜂蜜 少量"],
+    steps: ["西瓜去籽切块。", "把西瓜和牛奶放入料理机。", "加入少量冰块。", "搅打至顺滑。", "按口味加蜂蜜即可。"],
+    nutrition: { 热量: "180 kcal", 蛋白质: "6 g", 脂肪: "5 g", 碳水: "30 g" },
+    tip: "西瓜本身水分多，牛奶不要一次放太多，口感会更像冰沙。"
+  },
+  {
+    id: "chilled-watermelon-cup",
+    name: "冰镇西瓜杯",
+    time: "4 min",
+    difficulty: "简单",
+    score: 82,
+    required: ["西瓜"],
+    optional: ["蜂蜜", "酸奶"],
+    tags: ["Quick Meal", "Low Budget", "Vegetarian"],
+    color: "#e45464",
+    accent: "#ffe1e6",
+    reasons: ["只有西瓜也能直接做成清爽甜品", "适合饭后或下午加餐", "可按口味加入酸奶或蜂蜜"],
+    ingredients: ["西瓜 300 g", "冰块 少量", "蜂蜜或酸奶 少量"],
+    steps: ["西瓜去皮切块。", "放入杯中或碗中。", "加入少量冰块。", "喜欢甜口可淋一点蜂蜜。", "也可以加酸奶做成轻食杯。"],
+    nutrition: { 热量: "110 kcal", 蛋白质: "2 g", 脂肪: "1 g", 碳水: "26 g" },
+    tip: "西瓜提前冷藏，口感会更好。"
+  },
+  {
+    id: "watermelon-yogurt-bowl",
+    name: "西瓜酸奶碗",
+    time: "5 min",
+    difficulty: "简单",
+    score: 87,
+    required: ["西瓜", "酸奶"],
+    optional: ["燕麦", "蓝莓"],
+    tags: ["Quick Meal", "Healthy", "Vegetarian"],
+    color: "#d94f6a",
+    accent: "#ffe3ea",
+    reasons: ["西瓜和酸奶可以直接搭配", "适合早餐或轻食加餐", "有燕麦时饱腹感更好"],
+    ingredients: ["西瓜 250 g", "酸奶 1 杯", "燕麦 少量", "蓝莓 少量"],
+    steps: ["西瓜切成小块。", "酸奶倒入碗中。", "放上西瓜块。", "可撒燕麦或蓝莓。", "拌匀后即可食用。"],
+    nutrition: { 热量: "220 kcal", 蛋白质: "9 g", 脂肪: "5 g", 碳水: "38 g" },
+    tip: "西瓜先冷藏，酸奶碗会更清爽。"
+  },
+  {
+    id: "tomato-sugar-salad",
+    name: "凉拌番茄",
+    time: "5 min",
+    difficulty: "简单",
+    score: 80,
+    required: ["西红柿"],
+    optional: ["蜂蜜"],
+    tags: ["Quick Meal", "Low Budget", "Vegetarian"],
+    color: "#d9533f",
+    accent: "#ffe1d8",
+    reasons: ["只有番茄也能快速成菜", "适合配主食或当清爽小菜", "不需要开火，失败率低"],
+    ingredients: ["西红柿 2 个", "盐或蜂蜜 少量"],
+    steps: ["西红柿洗净切块。", "放入碗中。", "按口味加少量盐或蜂蜜。", "轻轻拌匀。", "冷藏 5 分钟更清爽。"],
+    nutrition: { 热量: "80 kcal", 蛋白质: "3 g", 脂肪: "1 g", 碳水: "16 g" },
+    tip: "番茄如果很甜，可以不额外加糖。"
+  },
+  {
+    id: "warm-milk",
+    name: "温牛奶",
+    time: "4 min",
+    difficulty: "简单",
+    score: 78,
+    required: ["牛奶"],
+    optional: ["蜂蜜", "燕麦"],
+    tags: ["Quick Meal", "Family", "Vegetarian"],
+    color: "#e0a527",
+    accent: "#fff2d2",
+    reasons: ["只有牛奶时也能快速处理", "适合早餐或睡前饮品", "可以按家里库存加入燕麦或蜂蜜"],
+    ingredients: ["牛奶 250 ml", "蜂蜜 少量", "燕麦 少量"],
+    steps: ["牛奶倒入小锅或杯中。", "小火加热或微波加热。", "温热后关火。", "可加入蜂蜜。", "想更顶饱可加燕麦。"],
+    nutrition: { 热量: "160 kcal", 蛋白质: "8 g", 脂肪: "8 g", 碳水: "12 g" },
+    tip: "牛奶加热到温热即可，不要长时间沸腾。"
   },
   {
     id: "oat-banana-pancake",
@@ -469,23 +560,33 @@ function getRecipeMatch(recipe, pantry) {
   const missingRequired = recipe.required.filter((item) => !pantrySet.has(item));
   const missingOptional = recipe.optional.filter((item) => !pantrySet.has(item));
   const prefBoost = recipe.tags.filter((tag) => state.selectedPrefs.has(tag)).length * 3;
-  const computedScore = Math.min(99, recipe.score + prefBoost);
+  const isComplete = missingRequired.length === 0;
+  const completenessBoost = isComplete ? 0 : -14 - missingRequired.length * 5;
+  const computedScore = Math.max(58, Math.min(99, recipe.score + prefBoost + completenessBoost));
 
   return {
     ...recipe,
     match: matched,
-    missing: missingOptional,
+    missing: isComplete ? missingOptional : [...missingRequired, ...missingOptional],
     missingRequired,
     computedScore,
-    matchPercent: Math.round((matched.length / recipe.required.length) * 100)
+    matchPercent: Math.round((matched.length / recipe.required.length) * 100),
+    isComplete
   };
 }
 
 function generateRecipes(pantry) {
-  return recipes
+  const candidates = recipes
     .map((recipe) => getRecipeMatch(recipe, pantry))
-    .filter((recipe) => recipe.missingRequired.length === 0)
-    .sort((a, b) => b.computedScore - a.computedScore)
+    .filter((recipe) => recipe.match.length > 0);
+  const complete = candidates.filter((recipe) => recipe.isComplete);
+  const partial = candidates
+    .filter((recipe) => !recipe.isComplete)
+    .sort((a, b) => b.matchPercent - a.matchPercent || a.missingRequired.length - b.missingRequired.length || b.computedScore - a.computedScore)
+    .slice(0, 6);
+
+  return [...complete, ...partial]
+    .sort((a, b) => Number(b.isComplete) - Number(a.isComplete) || b.computedScore - a.computedScore)
     .slice(0, 6);
 }
 
@@ -540,6 +641,8 @@ function dishImage(recipe) {
 function recipeCard(recipe, options = {}) {
   const saved = state.favorites.some((item) => item.id === recipe.id);
   const reasons = recipe.reasons.map((reason) => `<li>${reason}</li>`).join("");
+  const availabilityLabel = recipe.isComplete === false ? "补齐可做" : "可直接做";
+  const missingLabel = recipe.isComplete === false ? "还需" : "可补充";
   return `
     <article class="recipe-card">
       <img src="${dishImage(recipe)}" alt="${recipe.name}：${recipe.required.join("、")}" loading="lazy">
@@ -550,11 +653,12 @@ function recipeCard(recipe, options = {}) {
           <span>${recipe.time}</span>
           <span>${recipe.difficulty}</span>
           <span>匹配度 ${recipe.matchPercent}%</span>
+          <span>${availabilityLabel}</span>
         </div>
         <ul class="reason-list">${reasons}</ul>
         <div class="card-meta">
           <span>已有：${recipe.match.join("、")}</span>
-          <span class="missing-group">可补充：${missingShoppingLinks(recipe.missing)}</span>
+          <span class="missing-group">${missingLabel}：${missingShoppingLinks(recipe.missing)}</span>
         </div>
         <div class="card-actions">
           <button type="button" data-view="${recipe.id}">查看详情</button>
@@ -569,7 +673,7 @@ function recipeCard(recipe, options = {}) {
 function renderResults() {
   resultsEl.innerHTML = state.currentResults.length
     ? state.currentResults.map((recipe) => recipeCard(recipe)).join("")
-    : `<div class="empty-state"><strong>暂时没有可靠匹配。</strong><p>为了避免乱推荐，冰箱管家只展示核心食材已经具备的菜谱。你可以试试输入：鸡蛋 西红柿、土豆 胡萝卜、米饭 鸡蛋、豆腐 香菇、牛肉 洋葱。</p></div>`;
+    : `<div class="empty-state"><strong>这组食材暂时没有合适灵感。</strong><p>你可以试试输入：西瓜 牛奶、鸡蛋 西红柿、土豆、米饭 鸡蛋、豆腐 香菇、牛肉 洋葱。后续接入真实 AI 菜谱库后，可以覆盖更多冷门食材。</p></div>`;
 }
 
 function persist() {
@@ -657,7 +761,7 @@ function handleGenerate() {
   }
 
   if (!pantry.length) {
-    errorEl.textContent = "暂时没有识别到菜谱库支持的食材，请换成更常见的食材名称。";
+    errorEl.textContent = "暂时没有识别到支持的食材。可以试试：西瓜、牛奶、鸡蛋、土豆、米饭、豆腐、牛肉。";
     return;
   }
 
@@ -686,7 +790,7 @@ ingredientsInput.addEventListener("input", () => {
   const items = identifyIngredients(ingredientsInput.value);
   parsePreview.textContent = items.length
     ? `已识别 ${items.length} 种食材：${items.slice(0, 8).join("、")}${items.length > 8 ? "..." : ""}`
-    : "支持输入常见食材名，例如：鸡蛋、西红柿、土豆、米饭、豆腐、牛肉。";
+    : "支持输入常见食材名，例如：西瓜、牛奶、鸡蛋、西红柿、土豆、米饭、豆腐。";
 });
 
 document.querySelector("#preference-tags").addEventListener("click", (event) => {
